@@ -1,13 +1,14 @@
 import 'exceptions/negative_number_exception.dart';
 
+
 class StringCalculator {
-  int add(String input) {
-    if (input.isEmpty) return 0;
+  int add(String numbers) {
+    if (numbers.isEmpty) return 0;
 
-    final numbers = _extractNumbers(input);
-    _validateNoNegativeNumbers(numbers);
+    final parsedNumbers = _extractNumbers(numbers);
+    _validateNoNegativeNumbers(parsedNumbers);
 
-    return numbers
+    return parsedNumbers
         .where((n) => n <= 1000)
         .fold(0, (sum, n) => sum + n);
   }
@@ -64,4 +65,3 @@ class StringCalculator {
     }
   }
 }
-
