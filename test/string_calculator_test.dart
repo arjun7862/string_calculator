@@ -39,4 +39,37 @@ void main() {
     );
   });
 
+  test('ignores numbers greater than 1000', () {
+    final calculator = StringCalculator();
+
+    final result = calculator.add('2,1001');
+
+    expect(result, equals(2));
+  });
+
+  test('supports delimiter of any length', () {
+    final calculator = StringCalculator();
+
+    final result = calculator.add('//[***]\n1***2***3');
+
+    expect(result, equals(6));
+  });
+
+  test('supports multiple delimiters', () {
+    final calculator = StringCalculator();
+
+    final result = calculator.add('//[*][%]\n1*2%3');
+
+    expect(result, equals(6));
+  });
+
+  test('supports multiple delimiters with length greater than one', () {
+    final calculator = StringCalculator();
+
+    final result = calculator.add('//[***][%%]\n1***2%%3');
+
+    expect(result, equals(6));
+  });
+
+
 }
