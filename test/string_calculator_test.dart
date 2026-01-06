@@ -17,4 +17,12 @@ void main() {
 
     expect(result, equals(6));
   });
+
+  test('supports new line as delimiter', () {
+    final calculator = StringCalculator();
+
+    final result = calculator.add('1\n2,3');
+
+    expect(result, equals(6));
+  });
 }
